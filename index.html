@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Ridge Roofing | Premium Roofing Services</title>
+<style>
+/* ════════════════════════════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════════════════════════════ */
+:root {
+  --black:      #0a0b0d;
+  --dark:       #111318;
+  --slate:      #1c2128;
+  --slate-mid:  #252c36;
+  --slate-lt:   #2e3844;
+  --steel:      #4a5568;
+  --fog:        #7a8694;
+  --silver:     #b0bac6;
+  --light:      #e8ecf0;
+  --off-white:  #f4f6f8;
+  --white:      #ffffff;
+
+  --amber:      #e8820c;
+  --amber-dk:   #c66a06;
+  --amber-lt:   #f5a438;
+  --amber-glow: rgba(232,130,12,.18);
+
+  --red:        #c0392b;
+  --green:      #27ae60;
+
+  --border:     rgba(255,255,255,.07);
+  --border-lt:  rgba(255,255,255,.12);
+
+  --display: 'Georgia', 'Times New Roman', serif;
+  --sans:    'Trebuchet MS', 'Segoe UI', Helvetica, sans-serif;
+  --mono:    'Courier New', monospace;
+
+  --max: 1200px;
+  --r:   6px;
+  --r-lg: 14px;
+  --r-xl: 24px;
+
+  --ease:        cubic-bezier(.25,.46,.45,.94);
+  --ease-back:   cubic-bezier(.34,1.56,.64,1);
+  --ease-in:     cubic-bezier(.55,0,1,.45);
+
+  --sh-amber:  0 8px 40px rgba(232,130,12,.25);
+  --sh-dark:   0 20px 60px rgba(0,0,0,.4);
+  --sh-card:   0 4px 24px rgba(0,0,0,.3);
+}
+
+/* ════════════════════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--dark);
+  color: var(--light);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button, input, textarea, select {
+  font-family: inherit; font-size: inherit;
+  border: none; outline: none; background: none;
+}
+
+/* ════════════════════════════════════════════════════════
+   GRAIN OVERLAY
+════════════════════════════════════════════════════════ */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9999; opacity: .4;
+}
+
+/* ════════════════════════════════════════════════════════
+   UTILITY
+════════════════════════════════════════════════════════ */
+.container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+.section { padding: 110px 0; }
+.section--fog { background: var(--off-white); color: var(--slate); }
+.section--slate { background: var(--slate); }
+.section--dark { background: var(--dark); }
+
+.label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 20px;
+}
+.label::before {
+  content: ''; display: block;
+  width: 24px; height: 2px;
+  background: var(--amber);
+}
+.label--light { color: var(--amber-lt); }
+.label--dark { color: var(--amber); }
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  color: var(--white);
+}
+.section--fog h2 { color: var(--slate); }
+
+h3 {
+  font-family: var(--display);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: normal;
+  letter-spacing: -.01em;
+}
+
+.lead {
+  font-size: clamp(.92rem, 1.3vw, 1.05rem);
+  color: var(--silver);
+  line-height: 1.85;
+  max-width: 540px;
+}
+.section--fog .lead { color: var(--steel); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 36px;
+  border-radius: 4px;
+  font-family: var(--sans);
+  font-size: .85rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .28s var(--ease);
+  position: relative; overflow: hidden;
+}
+.btn::before {
+  content: ''; position: absolute;
+  inset: 0; background: rgba(255,255,255,.08);
+  transform: translateX(-100%);
+  transition: transform .35s var(--ease);
+}
+.btn:hover::before { transform: translateX(0); }
+.btn--amber {
+  background: var(--amber);
+  color: var(--white);
+  box-shadow: var(--sh-amber);
+}
+.btn--amber:hover { background: var(--amber-dk); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(232,130,12,.4); }
+.btn--outline {
+  border: 2px solid rgba(255,255,255,.3);
+  color: var(--white);
+}
+.btn--outline:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-3px); }
+.btn--dark {
+  background: var(--slate);
+  color: var(--white);
+  border: 1px solid var(--border-lt);
+}
+.btn--dark:hover { background: var(--slate-mid); transform: translateY(-2px); }
+.btn__icon { font-size: 1rem; transition: transform .25s var(--ease-back); }
+.btn:hover .btn__icon { transform: translateX(5px) scale(1.1); }
+
+/* ════════════════════════════════════════════════════════
+   ANNOUNCEMENT BAR
+════════════════════════════════════════════════════════ */
+.topbar {
+  background: var(--amber);
+  padding: 10px 0;
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative; z-index: 300;
+}
+.topbar span { opacity: .8; font-weight: 400; margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.topbar a { text-decoration: underline; margin-left: 16px; transition: opacity .2s; }
+.topbar a:hover { opacity: .8; }
+
+/* ════════════════════════════════════════════════════════
+   NAV
+════════════════════════════════════════════════════════ */
+.nav {
+  position: sticky; top: 0; z-index: 200;
+  padding: 0;
+  background: rgba(17,19,24,.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  transition: all .3s var(--ease);
+}
+.nav.elevated {
+  box-shadow: 0 4px 40px rgba(0,0,0,.5);
+  border-bottom-color: rgba(232,130,12,.25);
+}
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav__logo { display: flex; align-items: center; gap: 14px; }
+.nav__logo-icon {
+  width: 42px; height: 42px;
+  background: var(--amber);
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  transition: transform .3s var(--ease-back);
+}
+.nav__logo:hover .nav__logo-icon { transform: scale(1.08) rotate(-5deg); }
+.nav__logo-text { line-height: 1.15; }
+.nav__logo-name {
+  font-family: var(--display);
+  font-size: 1.2rem; color: var(--white);
+  letter-spacing: -.01em;
+}
+.nav__logo-tag {
+  font-size: .62rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--amber-lt); display: block;
+}
+.nav__links {
+  display: flex; align-items: center; gap: 32px;
+}
+.nav__links a {
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--silver);
+  transition: color .2s;
+  position: relative;
+}
+.nav__links a::after {
+  content: ''; position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px; background: var(--amber);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .25s var(--ease);
+}
+.nav__links a:hover { color: var(--white); }
+.nav__links a:hover::after { transform: scaleX(1); }
+.nav__right { display: flex; align-items: center; gap: 20px; }
+.nav__phone {
+  font-family: var(--display);
+  font-size: 1.05rem; color: var(--white); letter-spacing: -.01em;
+  display: none;
+}
+.nav__phone small {
+  display: block; font-family: var(--sans);
+  font-size: .6rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 2px;
+}
+.nav__cta {
+  padding: 12px 24px; font-size: .75rem;
+  display: none;
+}
+.nav__hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px;
+}
+.nav__hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: all .3s var(--ease);
+}
+.nav__hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav__hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (min-width: 900px) {
+  .nav__phone { display: block; }
+  .nav__cta { display: inline-flex; }
+}
+@media (max-width: 760px) {
+  .nav__links { display: none; }
+  .nav__hamburger { display: flex; }
+}
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed; inset: 0; top: 72px;
+  background: var(--black);
+  z-index: 190;
+  display: flex; flex-direction: column;
+  padding: 48px 28px;
+  transform: translateX(-100%);
+  transition: transform .4s var(--ease);
+}
+.mobile-menu.open { transform: none; }
+.mobile-menu a {
+  font-family: var(--display);
+  font-size: 2rem; color: var(--white);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color .2s, padding-left .2s;
+}
+.mobile-menu a:hover { color: var(--amber); padding-left: 12px; }
+.mobile-menu .btn { margin-top: 32px; justify-content: center; }
+
+/* ════════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+/* SVG roof silhouette background */
+.hero__bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(175deg, var(--black) 0%, #1a1f2e 40%, #0f1419 100%);
+}
+.hero__bg-svg {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 45%;
+  opacity: .06;
+}
+.hero__bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.hero__bg-glow {
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 70vw; height: 70vh;
+  background: radial-gradient(ellipse, rgba(232,130,12,.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero__bg-glow2 {
+  position: absolute;
+  bottom: -10%; left: -10%;
+  width: 50vw; height: 50vh;
+  background: radial-gradient(ellipse, rgba(232,130,12,.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* Diagonal amber stripe */
+.hero__stripe {
+  position: absolute;
+  top: 0; right: 0;
+  width: 44%;
+  height: 100%;
+  background: linear-gradient(170deg, rgba(232,130,12,.08) 0%, transparent 60%);
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero__content {
+  position: relative; z-index: 2;
+  padding: 120px 0 80px;
+  max-width: 760px;
+}
+.hero__badge {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 8px 20px;
+  border: 1px solid rgba(232,130,12,.35);
+  border-radius: 40px;
+  font-family: var(--mono);
+  font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--amber-lt);
+  background: rgba(232,130,12,.08);
+  margin-bottom: 36px;
+  animation: fadeUp .8s .2s var(--ease) both;
+}
+.hero__badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+  animation: badgePulse 2s infinite;
+}
+@keyframes badgePulse {
+  0%,100% { box-shadow: 0 0 4px var(--amber); }
+  50% { box-shadow: 0 0 14px var(--amber), 0 0 24px rgba(232,130,12,.4); }
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: normal;
+  line-height: 1.0;
+  letter-spacing: -.04em;
+  color: var(--white);
+  margin-bottom: 28px;
+  animation: fadeUp .9s .4s var(--ease) both;
+}
+.hero h1 .line2 {
+  display: block;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.25);
+  color: transparent;
+}
+.hero h1 .accent { color: var(--amber); }
+
+.hero__sub {
+  font-size: clamp(.95rem, 1.4vw, 1.1rem);
+  color: var(--silver);
+  line-height: 1.85;
+  max-width: 520px;
+  margin-bottom: 48px;
+  animation: fadeUp .9s .6s var(--ease) both;
+}
+
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  margin-bottom: 72px;
+  animation: fadeUp .9s .8s var(--ease) both;
+}
+
+.hero__trust {
+  display: flex; flex-wrap: wrap; gap: 28px;
+  animation: fadeUp .9s 1s var(--ease) both;
+}
+.hero__trust-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: .8rem; color: var(--fog);
+}
+.hero__trust-item strong { color: var(--white); margin-right: 2px; }
+.hero__trust-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(39,174,96,.15);
+  border: 1px solid rgba(39,174,96,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; color: var(--green);
+}
+
+/* Floating stats card */
+.hero__float {
+  position: absolute;
+  right: 5%; top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  animation: fadeUp 1s 1.2s var(--ease) both;
+  display: none;
+}
+@media (min-width: 1000px) { .hero__float { display: block; } }
+.hero__float-card {
+  background: rgba(28,33,40,.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 32px 36px;
+  box-shadow: var(--sh-dark);
+  min-width: 280px;
+}
+.hero__float-stat {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.hero__float-stat:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
+.hero__float-num {
+  font-family: var(--display);
+  font-size: 3rem; line-height: 1;
+  color: var(--amber);
+  letter-spacing: -.04em;
+}
+.hero__float-label {
+  font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fog); margin-top: 6px;
+}
+.hero__float-bar {
+  margin-top: 12px; height: 4px;
+  background: var(--border-lt); border-radius: 2px; overflow: hidden;
+}
+.hero__float-bar-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-lt));
+  animation: barFill 1.5s 1.5s var(--ease) both;
+}
+@keyframes barFill { from { width: 0; } }
+
+.hero__scroll {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.25);
+}
+.hero__scroll-mouse {
+  width: 24px; height: 38px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  position: relative;
+}
+.hero__scroll-wheel {
+  width: 4px; height: 8px;
+  background: var(--amber);
+  border-radius: 2px;
+  position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+@keyframes scrollWheel {
+  0%,100% { top: 6px; opacity: 1; }
+  80% { top: 18px; opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ════════════════════════════════════════════════════════
+   SERVICES DIAGONAL
+════════════════════════════════════════════════════════ */
+.services {
+  background: var(--slate);
+  position: relative;
+  padding: 120px 0;
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  margin: -60px 0;
+  z-index: 2;
+}
+.services__header {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: end;
+  margin-bottom: 72px;
+}
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.service-tile {
+  background: var(--slate-mid);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s var(--ease);
+  cursor: default;
+}
+.service-tile::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-lt));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.service-tile::after {
+  content: attr(data-num);
+  position: absolute; top: 20px; right: 24px;
+  font-family: var(--display);
+  font-size: 5rem; font-weight: normal; line-height: 1;
+  color: rgba(255,255,255,.04);
+  pointer-events: none;
+  transition: color .3s;
+}
+.service-tile:hover { background: var(--slate-lt); }
+.service-tile:hover::before { transform: scaleX(1); }
+.service-tile:hover::after { color: rgba(232,130,12,.08); }
+.service-tile__icon {
+  width: 56px; height: 56px;
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,130,12,.25);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 28px;
+  transition: transform .3s var(--ease-back), background .3s;
+}
+.service-tile:hover .service-tile__icon {
+  transform: scale(1.1) rotate(-5deg);
+  background: rgba(232,130,12,.25);
+}
+.service-tile h3 { color: var(--white); margin-bottom: 14px; }
+.service-tile p { font-size: .88rem; color: var(--fog); line-height: 1.8; }
+.service-tile__link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 22px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+  color: var(--amber); text-transform: uppercase;
+  transition: gap .2s;
+}
+.service-tile:hover .service-tile__link { gap: 12px; }
+
+@media (max-width: 860px) {
+  .services__header { grid-template-columns: 1fr; }
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .services__grid { grid-template-columns: 1fr; }
+  .services { clip-path: none; margin: 0; }
+}
+
+/* ════════════════════════════════════════════════════════
+   TRUST BADGES
+════════════════════════════════════════════════════════ */
+.trust-band {
+  background: var(--black);
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.trust-band__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.trust-badge {
+  display: flex; align-items: center; gap: 16px;
+  flex: 1; min-width: 180px;
+}
+.trust-badge__icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  border: 2px solid rgba(232,130,12,.3);
+  background: var(--amber-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+  transition: all .3s var(--ease-back);
+}
+.trust-badge:hover .trust-badge__icon {
+  border-color: var(--amber);
+  background: rgba(232,130,12,.2);
+  transform: scale(1.08) rotate(-5deg);
+}
+.trust-badge__title {
+  font-family: var(--display);
+  font-size: 1rem; color: var(--white); letter-spacing: -.01em;
+}
+.trust-badge__sub { font-size: .75rem; color: var(--fog); margin-top: 2px; }
+.trust-band__divider {
+  width: 1px; height: 52px;
+  background: var(--border-lt);
+  flex-shrink: 0;
+  display: none;
+}
+@media (min-width: 768px) { .trust-band__divider { display: block; } }
+
+/* ════════════════════════════════════════════════════════
+   WHY CHOOSE US — SPLIT
+════════════════════════════════════════════════════════ */
+.why__layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; align-items: stretch;
+  min-height: 600px;
+}
+.why__visual {
+  position: relative;
+  background: linear-gradient(150deg, #1a2030 0%, #0d1219 100%);
+  overflow: hidden;
+}
+.why__visual-inner {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 80% at 30% 60%, rgba(232,130,12,.1) 0%, transparent 65%);
+  display: flex; align-items: center; justify-content: center;
+}
+/* House illustration - pure CSS */
+.house-svg {
+  width: 72%; opacity: .15;
+}
+.why__visual-cards {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 20px; padding: 48px;
+}
+.why__stat-card {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-lg);
+  padding: 24px 28px;
+  display: flex; align-items: center; gap: 20px;
+  transition: transform .3s var(--ease), background .3s;
+}
+.why__stat-card:hover { transform: translateX(8px); background: rgba(255,255,255,.08); }
+.why__stat-num {
+  font-family: var(--display);
+  font-size: 2.4rem; line-height: 1;
+  color: var(--amber); letter-spacing: -.04em; flex-shrink: 0;
+}
+.why__stat-label { font-size: .82rem; color: var(--silver); line-height: 1.5; }
+.why__stat-label strong { color: var(--white); display: block; font-size: .92rem; }
+
+.why__content {
+  padding: 80px 72px;
+  background: var(--slate);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.why__points {
+  display: flex; flex-direction: column; gap: 32px;
+  margin-top: 40px;
+}
+.why__point {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,.02);
+  transition: border-color .25s, background .25s, transform .25s;
+}
+.why__point:hover {
+  border-color: rgba(232,130,12,.3);
+  background: var(--amber-glow);
+  transform: translateX(6px);
+}
+.why__point-icon {
+  width: 44px; height: 44px;
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,130,12,.3);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.why__point h4 {
+  font-family: var(--display);
+  font-size: 1rem; color: var(--white); margin-bottom: 6px;
+}
+.why__point p { font-size: .85rem; color: var(--fog); line-height: 1.75; }
+
+@media (max-width: 860px) {
+  .why__layout { grid-template-columns: 1fr; }
+  .why__visual { min-height: 400px; }
+  .why__content { padding: 64px 28px; }
+}
+
+/* ════════════════════════════════════════════════════════
+   BEFORE / AFTER COUNTER STRIP
+════════════════════════════════════════════════════════ */
+.counter-strip {
+  background: var(--amber);
+  padding: 72px 0;
+  position: relative; overflow: hidden;
+}
+.counter-strip::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg, rgba(0,0,0,.05), rgba(0,0,0,.05) 2px,
+    transparent 2px, transparent 24px
+  );
+}
+.counter-strip__grid {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  text-align: center;
+}
+.counter-item {
+  padding: 20px 16px;
+  border-right: 1px solid rgba(0,0,0,.1);
+}
+.counter-item:last-child { border-right: none; }
+.counter-num {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: normal;
+  color: var(--white);
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+.counter-suffix { font-size: 1.8rem; }
+.counter-label {
+  font-size: .78rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(0,0,0,.55);
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .counter-strip__grid { grid-template-columns: repeat(2, 1fr); }
+  .counter-item:nth-child(2) { border-right: none; }
+  .counter-item { border-bottom: 1px solid rgba(0,0,0,.1); }
+  .counter-item:nth-child(3), .counter-item:nth-child(4) { border-bottom: none; }
+}
+
+/* ════════════════════════════════════════════════════════
+   PROCESS
+════════════════════════════════════════════════════════ */
+.process__timeline {
+  position: relative;
+  margin-top: 80px;
+}
+.process__line {
+  position: absolute;
+  top: 36px; left: 0; right: 0;
+  height: 2px;
+  background: var(--border-lt);
+}
+.process__line-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--amber), var(--amber-lt));
+  width: 0;
+  transition: width 2s var(--ease);
+}
+.process__steps {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 16px; position: relative;
+}
+.process__step {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  padding-top: 0;
+}
+.process__bubble {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--slate-mid);
+  border: 2px solid var(--border-lt);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 1;
+  margin-bottom: 24px;
+  transition: all .35s var(--ease-back);
+  font-size: 1.4rem;
+}
+.process__step.active .process__bubble,
+.process__step:hover .process__bubble {
+  background: var(--amber);
+  border-color: var(--amber);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(232,130,12,.2), var(--sh-amber);
+}
+.process__step h4 {
+  font-family: var(--display);
+  font-size: .95rem; color: var(--white);
+  margin-bottom: 8px;
+}
+.process__step p { font-size: .78rem; color: var(--fog); line-height: 1.7; }
+
+@media (max-width: 800px) {
+  .process__steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .process__line { display: none; }
+}
+@media (max-width: 480px) {
+  .process__steps { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════════════════
+   TESTIMONIALS
+════════════════════════════════════════════════════════ */
+.testimonials { background: var(--slate); padding: 110px 0; }
+.testimonials__slider {
+  position: relative; margin-top: 72px; overflow: hidden;
+}
+.testimonials__track {
+  display: flex;
+  transition: transform .6s var(--ease);
+}
+.testimonial-card {
+  min-width: calc(50% - 12px);
+  margin-right: 24px;
+  background: var(--slate-mid);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 44px 44px 40px;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color .3s;
+}
+.testimonial-card:hover { border-color: rgba(232,130,12,.3); }
+.testimonial-card__quote-mark {
+  font-family: var(--display);
+  font-size: 5rem; line-height: .8;
+  color: var(--amber);
+  opacity: .3;
+  margin-bottom: 20px;
+  display: block;
+}
+.testimonial-card__stars {
+  color: var(--amber);
+  font-size: 1rem; letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+.testimonial-card__text {
+  font-size: .95rem; color: var(--silver);
+  line-height: 1.85; font-style: italic;
+  margin-bottom: 32px;
+}
+.testimonial-card__author {
+  display: flex; align-items: center; gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.testimonial-card__avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--amber), var(--amber-dk));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display); font-size: 1.1rem; color: var(--white);
+}
+.testimonial-card__name {
+  font-family: var(--display);
+  font-size: 1rem; color: var(--white); letter-spacing: -.01em;
+}
+.testimonial-card__loc { font-size: .75rem; color: var(--fog); margin-top: 2px; }
+.testimonial-card__service {
+  margin-left: auto;
+  font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--amber);
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,130,12,.25);
+  padding: 5px 12px; border-radius: 4px;
+}
+.testimonials__controls {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 40px;
+}
+.testimonials__arrow {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1.5px solid var(--border-lt);
+  background: var(--slate-mid);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; color: var(--silver);
+  transition: all .25s;
+}
+.testimonials__arrow:hover {
+  border-color: var(--amber); color: var(--amber);
+  background: var(--amber-glow);
+}
+.testimonials__dots { display: flex; gap: 8px; }
+.testimonials__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-lt); cursor: pointer;
+  transition: all .3s;
+}
+.testimonials__dot.active {
+  background: var(--amber); width: 24px; border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .testimonial-card { min-width: calc(100% - 0px); margin-right: 0; }
+}
+
+/* ════════════════════════════════════════════════════════
+   GALLERY / WORK SHOWCASE
+════════════════════════════════════════════════════════ */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 300px 300px;
+  gap: 4px;
+  margin-top: 64px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.gallery__item {
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.gallery__item:first-child { grid-row: span 2; }
+.gallery__item-bg {
+  position: absolute; inset: 0;
+  transition: transform .6s var(--ease);
+}
+.gallery__item:hover .gallery__item-bg { transform: scale(1.06); }
+/* CSS gradient stand-ins for roof images */
+.gallery__item:nth-child(1) .gallery__item-bg {
+  background: linear-gradient(150deg, #1a2a1e 0%, #0f1f14 50%, #2d1f0a 100%);
+}
+.gallery__item:nth-child(2) .gallery__item-bg {
+  background: linear-gradient(150deg, #2a1a0a 0%, #3d2010 100%);
+}
+.gallery__item:nth-child(3) .gallery__item-bg {
+  background: linear-gradient(150deg, #0d1a25 0%, #1a2d3a 100%);
+}
+.gallery__item:nth-child(4) .gallery__item-bg {
+  background: linear-gradient(150deg, #1f1508 0%, #2d2010 100%);
+}
+.gallery__item:nth-child(5) .gallery__item-bg {
+  background: linear-gradient(150deg, #1a0d08 0%, #281510 100%);
+}
+/* Roof pattern overlay */
+.gallery__item-pattern {
+  position: absolute; inset: 0; opacity: .12;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255,255,255,.3) 0px, rgba(255,255,255,.3) 2px,
+    transparent 2px, transparent 20px
+  );
+}
+.gallery__item-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%);
+  opacity: 0; transition: opacity .35s;
+}
+.gallery__item:hover .gallery__item-overlay { opacity: 1; }
+.gallery__item-label {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  font-family: var(--display);
+  font-size: .95rem; color: var(--white);
+  transform: translateY(10px); opacity: 0;
+  transition: all .35s var(--ease);
+}
+.gallery__item:hover .gallery__item-label {
+  transform: none; opacity: 1;
+}
+.gallery__item-tag {
+  font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--amber);
+  font-family: var(--mono); margin-bottom: 6px; display: block;
+}
+/* Roof-like SVG shapes */
+.gallery__roof-svg {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  opacity: .35;
+}
+
+@media (max-width: 700px) {
+  .gallery__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 200px);
+  }
+  .gallery__item:first-child { grid-row: span 1; }
+}
+
+/* ════════════════════════════════════════════════════════
+   FINANCING
+════════════════════════════════════════════════════════ */
+.financing {
+  background: linear-gradient(135deg, var(--black) 0%, #1a1200 50%, var(--black) 100%);
+  padding: 110px 0;
+  position: relative; overflow: hidden;
+}
+.financing::before {
+  content: '';
+  position: absolute;
+  top: -50%; right: -20%;
+  width: 80vw; height: 80vh;
+  background: radial-gradient(ellipse, rgba(232,130,12,.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.financing__layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+.financing__content { position: relative; z-index: 1; }
+.financing__content .lead { margin: 20px 0 36px; }
+.financing__options {
+  display: flex; flex-direction: column; gap: 16px;
+  margin-bottom: 40px;
+}
+.financing__option {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 24px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-lg);
+  transition: all .25s;
+}
+.financing__option:hover {
+  background: var(--amber-glow);
+  border-color: rgba(232,130,12,.3);
+  transform: translateX(8px);
+}
+.financing__option-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--amber-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.financing__option-title {
+  font-family: var(--display);
+  font-size: .95rem; color: var(--white); letter-spacing: -.01em;
+}
+.financing__option-sub { font-size: .78rem; color: var(--fog); margin-top: 3px; }
+.financing__option-badge {
+  margin-left: auto; flex-shrink: 0;
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,130,12,.35);
+  color: var(--amber-lt);
+  font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 4px;
+}
+.financing__card {
+  position: relative; z-index: 1;
+  background: var(--slate);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 52px 44px;
+  box-shadow: var(--sh-dark);
+}
+.financing__card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.financing__card-title {
+  font-family: var(--display);
+  font-size: 1.5rem; color: var(--white); letter-spacing: -.02em;
+}
+.financing__card-tag {
+  background: linear-gradient(135deg, var(--amber), var(--amber-lt));
+  color: var(--white);
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px; border-radius: 4px;
+}
+.financing__calc { display: flex; flex-direction: column; gap: 20px; }
+.financing__calc-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .88rem;
+}
+.financing__calc-label { color: var(--fog); }
+.financing__calc-val {
+  font-family: var(--display);
+  font-size: 1.1rem; color: var(--white); letter-spacing: -.01em;
+}
+.financing__calc-val.big {
+  font-size: 2.2rem; color: var(--amber); letter-spacing: -.03em;
+}
+.financing__calc-divider {
+  height: 1px; background: var(--border); margin: 8px 0;
+}
+.financing__disclaimer {
+  font-size: .72rem; color: var(--fog); margin-top: 28px; line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  .financing__layout { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ════════════════════════════════════════════════════════
+   FREE ESTIMATE FORM
+════════════════════════════════════════════════════════ */
+.estimate {
+  background: var(--slate);
+  padding: 110px 0;
+  position: relative; overflow: hidden;
+}
+.estimate::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.estimate__layout {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 80px; align-items: start;
+}
+.estimate__info .lead { margin: 20px 0 44px; }
+.estimate__promise {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.estimate__promise-item {
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.estimate__promise-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(39,174,96,.12);
+  border: 1px solid rgba(39,174,96,.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; flex-shrink: 0; color: var(--green);
+}
+.estimate__promise-text { font-size: .88rem; color: var(--fog); line-height: 1.7; }
+.estimate__promise-text strong { color: var(--white); }
+
+.estimate__form-wrap {
+  background: var(--slate-mid);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-xl);
+  padding: 56px 52px;
+  box-shadow: var(--sh-dark);
+  position: relative;
+}
+.estimate__form-wrap::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-lt));
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+.form__title {
+  font-family: var(--display);
+  font-size: 1.6rem; color: var(--white);
+  letter-spacing: -.02em; margin-bottom: 8px;
+}
+.form__subtitle {
+  font-size: .85rem; color: var(--fog); margin-bottom: 36px;
+}
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form__group {
+  display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;
+}
+.form__group--full { grid-column: 1 / -1; }
+.form__label {
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fog);
+}
+.form__input, .form__select, .form__textarea {
+  width: 100%; padding: 14px 18px;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid var(--border-lt);
+  border-radius: var(--r);
+  color: var(--white);
+  font-size: .92rem;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.form__input::placeholder { color: rgba(255,255,255,.2); }
+.form__input:focus, .form__select:focus, .form__textarea:focus {
+  border-color: var(--amber);
+  background: rgba(232,130,12,.05);
+  box-shadow: 0 0 0 4px rgba(232,130,12,.1);
+}
+.form__select { cursor: pointer; color: var(--silver); }
+.form__select option { background: var(--slate-mid); }
+.form__textarea {
+  min-height: 110px; resize: vertical; line-height: 1.7;
+  color: var(--white);
+}
+.form__textarea::placeholder { color: rgba(255,255,255,.2); }
+.form__checks {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;
+}
+.form__check {
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.form__check input[type="checkbox"] {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--border-lt);
+  border-radius: 4px;
+  background: rgba(255,255,255,.04);
+  cursor: pointer; accent-color: var(--amber);
+}
+.form__check-label { font-size: .82rem; color: var(--silver); }
+.form__submit {
+  width: 100%; padding: 18px;
+  background: var(--amber);
+  color: var(--white);
+  border-radius: var(--r);
+  font-family: var(--sans);
+  font-size: .88rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all .28s var(--ease);
+  margin-top: 8px;
+  position: relative; overflow: hidden;
+}
+.form__submit::after {
+  content: '→'; margin-left: 10px;
+  transition: transform .25s var(--ease-back);
+  display: inline-block;
+}
+.form__submit:hover {
+  background: var(--amber-dk);
+  box-shadow: var(--sh-amber);
+  transform: translateY(-3px);
+}
+.form__submit:hover::after { transform: translateX(6px); }
+.form__note {
+  font-size: .72rem; color: var(--fog);
+  text-align: center; margin-top: 14px; line-height: 1.6;
+}
+
+@media (max-width: 860px) {
+  .estimate__layout { grid-template-columns: 1fr; gap: 48px; }
+  .estimate__form-wrap { padding: 36px 28px; }
+  .form__row { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════════════ */
+.faq__grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-top: 64px;
+}
+.faq__item {
+  border: 1px solid var(--border-lt);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: border-color .25s;
+}
+.faq__item.open { border-color: rgba(232,130,12,.4); }
+.faq__q {
+  width: 100%; display: flex;
+  justify-content: space-between; align-items: center; gap: 16px;
+  padding: 22px 26px;
+  cursor: pointer; text-align: left;
+  font-family: var(--display);
+  font-size: .95rem; color: var(--white);
+  background: none; transition: color .2s;
+}
+.faq__q:hover { color: var(--amber-lt); }
+.faq__icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--border-lt);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.1rem; color: var(--amber);
+  transition: transform .3s var(--ease), background .2s, border-color .2s;
+}
+.faq__item.open .faq__icon {
+  transform: rotate(45deg);
+  background: var(--amber); color: var(--white); border-color: var(--amber);
+}
+.faq__a { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
+.faq__item.open .faq__a { max-height: 200px; }
+.faq__a-inner {
+  padding: 0 26px 22px;
+  font-size: .87rem; color: var(--fog); line-height: 1.85;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+@media (max-width: 700px) { .faq__grid { grid-template-columns: 1fr; } }
+
+/* ════════════════════════════════════════════════════════
+   CTA BAND
+════════════════════════════════════════════════════════ */
+.cta-final {
+  background: var(--amber);
+  padding: 90px 0;
+  position: relative; overflow: hidden;
+}
+.cta-final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -60deg,
+    rgba(0,0,0,.06), rgba(0,0,0,.06) 2px,
+    transparent 2px, transparent 28px
+  );
+}
+.cta-final::after {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+}
+.cta-final__inner {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap;
+}
+.cta-final__text h2 {
+  color: var(--white);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+}
+.cta-final__text p {
+  color: rgba(255,255,255,.75);
+  margin-top: 12px; font-size: 1rem;
+}
+.cta-final__actions {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+}
+.cta-final__phone {
+  display: flex; flex-direction: column;
+  font-family: var(--display);
+  font-size: 1.6rem; color: var(--white);
+  letter-spacing: -.02em;
+}
+.cta-final__phone small {
+  font-family: var(--sans);
+  font-size: .65rem; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.65); margin-bottom: 3px;
+}
+
+/* ════════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--black);
+  padding: 80px 0 36px;
+  border-top: 1px solid var(--border);
+}
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+}
+.footer__brand-name {
+  font-family: var(--display);
+  font-size: 1.3rem; color: var(--white);
+  letter-spacing: -.01em; margin-bottom: 4px;
+}
+.footer__brand-tag {
+  font-size: .65rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 18px;
+}
+.footer__brand-desc {
+  font-size: .83rem; color: var(--fog);
+  line-height: 1.8; max-width: 260px; margin-bottom: 28px;
+}
+.footer__social { display: flex; gap: 10px; }
+.footer__social-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--border-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; color: var(--fog); cursor: pointer;
+  transition: all .2s;
+}
+.footer__social-btn:hover {
+  border-color: var(--amber); color: var(--amber);
+  background: var(--amber-glow);
+}
+.footer__col-title {
+  font-family: var(--mono);
+  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--amber-lt); margin-bottom: 20px;
+}
+.footer__col ul { display: flex; flex-direction: column; gap: 10px; }
+.footer__col ul a { font-size: .83rem; color: var(--fog); transition: color .2s; }
+.footer__col ul a:hover { color: var(--white); }
+.footer__col address {
+  font-style: normal; font-size: .83rem;
+  color: var(--fog); line-height: 1.9;
+}
+.footer__col address a { transition: color .2s; }
+.footer__col address a:hover { color: var(--white); }
+.footer__certifications {
+  display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+}
+.footer__cert {
+  padding: 6px 14px;
+  border: 1px solid var(--border-lt);
+  border-radius: 4px;
+  font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--fog);
+}
+.footer__bottom {
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer__copy { font-size: .75rem; color: var(--fog); }
+.footer__legal {
+  font-size: .7rem; color: rgba(122,134,148,.5);
+  max-width: 520px; line-height: 1.6; text-align: right;
+}
+
+@media (max-width: 900px) { .footer__top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 500px) {
+  .footer__top { grid-template-columns: 1fr; }
+  .footer__legal { text-align: left; }
+}
+
+/* ════════════════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .75s var(--ease), transform .75s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; } .d5 { transition-delay: .5s; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--amber-dk); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+/* success state */
+.form__success {
+  display: none; text-align: center; padding: 48px 32px;
+}
+.form__success.show { display: block; }
+.form__success-icon {
+  font-size: 4rem; margin-bottom: 20px;
+  animation: bounceIn .6s var(--ease-back);
+}
+@keyframes bounceIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+.form__success h3 {
+  font-family: var(--display);
+  font-size: 1.5rem; color: var(--white); margin-bottom: 12px;
+}
+.form__success p { font-size: .9rem; color: var(--fog); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- ─── ANNOUNCEMENT BAR ──────────────────────────────── -->
+<div class="topbar">
+  🔥 Limited Time: Free Roof Inspection + $500 Off Any Full Replacement
+  <span>Offer ends soon.</span>
+  <a href="#estimate">Claim Now</a>
+</div>
+
+<!-- ─── NAV ───────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-icon">🏠</div>
+        <div class="nav__logo-text">
+          <span class="nav__logo-name">Apex Ridge Roofing</span>
+          <span class="nav__logo-tag">Licensed &amp; Insured Since 2001</span>
+        </div>
+      </a>
+      <div class="nav__links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#work">Our Work</a>
+        <a href="#financing">Financing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav__right">
+        <div class="nav__phone">
+          <small>Call Anytime</small>
+          <a href="tel:+15551234567">(555) 123-4567</a>
+        </div>
+        <a href="#estimate" class="btn btn--amber nav__cta">Free Estimate</a>
+        <div class="nav__hamburger" id="hamburger" onclick="toggleMenu()">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#why" onclick="toggleMenu()">Why Apex Ridge</a>
+  <a href="#work" onclick="toggleMenu()">Our Work</a>
+  <a href="#financing" onclick="toggleMenu()">Financing</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+15551234567" class="btn btn--amber" style="margin-top:auto;">(555) 123-4567</a>
+  <a href="#estimate" onclick="toggleMenu()" class="btn btn--outline">Get Free Estimate</a>
+</div>
+
+<!-- ─── HERO ───────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__bg-glow"></div>
+    <div class="hero__bg-glow2"></div>
+  </div>
+  <div class="hero__stripe"></div>
+
+  <!-- SVG Roof Silhouette -->
+  <svg class="hero__bg-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 400 L0 280 L180 120 L360 280 L540 80 L720 280 L900 100 L1080 280 L1260 140 L1440 260 L1440 400 Z" fill="white"/>
+    <path d="M0 400 L0 300 L120 180 L240 300 L360 160 L480 300 L600 140 L720 300 L840 160 L960 300 L1080 180 L1200 300 L1320 200 L1440 300 L1440 400 Z" fill="white" opacity=".5"/>
+  </svg>
+
+  <div class="container">
+    <div class="hero__content">
+      <div class="hero__badge">
+        <div class="hero__badge-dot"></div>
+        Family-Owned · 23 Years · 4,800+ Roofs
+      </div>
+      <h1>
+        The Roof Above<br>
+        <span class="line2">Your Family</span><br>
+        <span class="accent">Deserves the Best.</span>
+      </h1>
+      <p class="hero__sub">Apex Ridge Roofing delivers premium residential and commercial roofing with lifetime workmanship warranties, transparent pricing, and a crew that treats your home like their own.</p>
+      <div class="hero__actions">
+        <a href="#estimate" class="btn btn--amber">Get Your Free Estimate <span class="btn__icon">→</span></a>
+        <a href="tel:+15551234567" class="btn btn--outline">📞 (555) 123-4567</a>
+      </div>
+      <div class="hero__trust">
+        <div class="hero__trust-item">
+          <div class="hero__trust-check">✓</div>
+          <span><strong>Licensed</strong> &amp; Insured</span>
+        </div>
+        <div class="hero__trust-item">
+          <div class="hero__trust-check">✓</div>
+          <span><strong>Lifetime</strong> Workmanship Warranty</span>
+        </div>
+        <div class="hero__trust-item">
+          <div class="hero__trust-check">✓</div>
+          <span><strong>$0</strong> Down Financing</span>
+        </div>
+        <div class="hero__trust-item">
+          <div class="hero__trust-check">✓</div>
+          <span><strong>24-hr</strong> Emergency Response</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Stats Card -->
+  <div class="hero__float">
+    <div class="hero__float-card">
+      <div class="hero__float-stat">
+        <div class="hero__float-num">4.9<span style="font-size:1.5rem;opacity:.6">★</span></div>
+        <div class="hero__float-label">Average Rating</div>
+        <div class="hero__float-bar">
+          <div class="hero__float-bar-fill" style="width:98%"></div>
+        </div>
+      </div>
+      <div class="hero__float-stat">
+        <div class="hero__float-num">4,800<span style="font-size:1.2rem;opacity:.6">+</span></div>
+        <div class="hero__float-label">Roofs Completed</div>
+        <div class="hero__float-bar">
+          <div class="hero__float-bar-fill" style="width:85%; animation-delay:.2s"></div>
+        </div>
+      </div>
+      <div class="hero__float-stat">
+        <div class="hero__float-num">23<span style="font-size:1.2rem;opacity:.6">yrs</span></div>
+        <div class="hero__float-label">In Business</div>
+        <div class="hero__float-bar">
+          <div class="hero__float-bar-fill" style="width:92%; animation-delay:.4s"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <div class="hero__scroll-mouse">
+      <div class="hero__scroll-wheel"></div>
+    </div>
+    Scroll
+  </div>
+</section>
+
+<!-- ─── TRUST BADGES ──────────────────────────────────── -->
+<div class="trust-band">
+  <div class="container">
+    <div class="trust-band__inner">
+      <div class="trust-badge reveal">
+        <div class="trust-badge__icon">🏅</div>
+        <div>
+          <div class="trust-badge__title">GAF Master Elite</div>
+          <div class="trust-badge__sub">Certified Contractor</div>
+        </div>
+      </div>
+      <div class="trust-band__divider"></div>
+      <div class="trust-badge reveal d1">
+        <div class="trust-badge__icon">⭐</div>
+        <div>
+          <div class="trust-badge__title">Angi Super Service</div>
+          <div class="trust-badge__sub">Award 7 Years Running</div>
+        </div>
+      </div>
+      <div class="trust-band__divider"></div>
+      <div class="trust-badge reveal d2">
+        <div class="trust-badge__icon">🛡️</div>
+        <div>
+          <div class="trust-badge__title">A+ BBB Rating</div>
+          <div class="trust-badge__sub">Better Business Bureau</div>
+        </div>
+      </div>
+      <div class="trust-band__divider"></div>
+      <div class="trust-badge reveal d3">
+        <div class="trust-badge__icon">🔒</div>
+        <div>
+          <div class="trust-badge__title">$2M Liability</div>
+          <div class="trust-badge__sub">Fully Insured & Bonded</div>
+        </div>
+      </div>
+      <div class="trust-band__divider"></div>
+      <div class="trust-badge reveal d4">
+        <div class="trust-badge__icon">♻️</div>
+        <div>
+          <div class="trust-badge__title">EPA Certified</div>
+          <div class="trust-badge__sub">Eco-Friendly Disposal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SERVICES ──────────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services__header">
+      <div class="reveal">
+        <div class="label label--light">What We Do</div>
+        <h2>Every Roofing Need,<br>Covered.</h2>
+      </div>
+      <div class="reveal d2">
+        <p class="lead" style="color:var(--silver);">From emergency repairs to complete tear-offs and commercial flat roofing — Apex Ridge handles it all with the same craftsmanship and professionalism.</p>
+      </div>
+    </div>
+    <div class="services__grid">
+      <div class="service-tile reveal d1" data-num="1">
+        <div class="service-tile__icon">🏠</div>
+        <h3>Residential Replacement</h3>
+        <p>Full tear-off and installation of shingles, metal, slate, or tile. 30+ material options, lifetime warranty on all installs.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+      <div class="service-tile reveal d2" data-num="2">
+        <div class="service-tile__icon">🔧</div>
+        <h3>Roof Repair & Patch</h3>
+        <p>Leak detection, flashing repair, missing shingles, and storm damage — fixed right the first time with written guarantees.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+      <div class="service-tile reveal d3" data-num="3">
+        <div class="service-tile__icon">🏢</div>
+        <h3>Commercial Roofing</h3>
+        <p>TPO, EPDM, modified bitumen, and metal panel systems for commercial and industrial properties of any size.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+      <div class="service-tile reveal d1" data-num="4">
+        <div class="service-tile__icon">⚡</div>
+        <h3>Storm Damage & Insurance</h3>
+        <p>We work directly with your insurance adjuster, document all damage, and fight to get your full claim approved.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+      <div class="service-tile reveal d2" data-num="5">
+        <div class="service-tile__icon">🌤️</div>
+        <h3>Gutters & Drainage</h3>
+        <p>Seamless aluminum gutters, gutter guards, downspout installation, and full drainage system assessment.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+      <div class="service-tile reveal d3" data-num="6">
+        <div class="service-tile__icon">🔍</div>
+        <h3>Free Inspections</h3>
+        <p>Comprehensive 21-point roof inspections with drone photography, written report, and zero-pressure findings.</p>
+        <div class="service-tile__link">Learn More →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COUNTER STRIP ─────────────────────────────────── -->
+<div class="counter-strip">
+  <div class="container">
+    <div class="counter-strip__grid">
+      <div class="counter-item">
+        <div class="counter-num"><span class="count-up" data-target="4800">0</span><span class="counter-suffix">+</span></div>
+        <div class="counter-label">Roofs Completed</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num"><span class="count-up" data-target="23">0</span><span class="counter-suffix"> Yrs</span></div>
+        <div class="counter-label">In Business</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num"><span class="count-up" data-target="100">0</span><span class="counter-suffix">%</span></div>
+        <div class="counter-label">Satisfaction Rate</div>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num"><span class="count-up" data-target="24">0</span><span class="counter-suffix"> Hr</span></div>
+        <div class="counter-label">Emergency Response</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── WHY CHOOSE US ─────────────────────────────────── -->
+<section id="why" style="padding:0; background: var(--dark);">
+  <div class="why__layout">
+    <div class="why__visual">
+      <div class="why__visual-inner"></div>
+      <div class="why__visual-cards">
+        <div class="why__stat-card reveal">
+          <div class="why__stat-num">$0</div>
+          <div class="why__stat-label"><strong>Down Financing Available</strong>Apply in 60 seconds, same-day decisions</div>
+        </div>
+        <div class="why__stat-card reveal d1">
+          <div class="why__stat-num">★ 4.9</div>
+          <div class="why__stat-label"><strong>Google & Houzz Rating</strong>620+ verified reviews from real homeowners</div>
+        </div>
+        <div class="why__stat-card reveal d2">
+          <div class="why__stat-num">∞</div>
+          <div class="why__stat-label"><strong>Lifetime Workmanship Warranty</strong>We stand behind every nail we drive</div>
+        </div>
+      </div>
+    </div>
+    <div class="why__content">
+      <div class="label label--light">The Apex Difference</div>
+      <h2>Why 4,800 Families<br>Chose Us</h2>
+      <div class="why__points">
+        <div class="why__point reveal">
+          <div class="why__point-icon">📋</div>
+          <div>
+            <h4>No Surprise Pricing</h4>
+            <p>You'll get a line-by-line written estimate before we touch your roof. The price you see is the price you pay — always.</p>
+          </div>
+        </div>
+        <div class="why__point reveal d1">
+          <div class="why__point-icon">👷</div>
+          <div>
+            <h4>Our Own Crew, Always</h4>
+            <p>We never subcontract. Your project is managed and installed by Apex Ridge's own trained, background-checked team members.</p>
+          </div>
+        </div>
+        <div class="why__point reveal d2">
+          <div class="why__point-icon">🧹</div>
+          <div>
+            <h4>Immaculate Cleanup</h4>
+            <p>We run a magnet sweep for nails, haul away 100% of debris, and leave your yard cleaner than we found it — guaranteed.</p>
+          </div>
+        </div>
+        <div class="why__point reveal d3">
+          <div class="why__point-icon">📱</div>
+          <div>
+            <h4>Real-Time Project Updates</h4>
+            <p>Live progress photos, crew arrival notifications, and a dedicated project manager who actually answers their phone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESS ────────────────────────────────────────── -->
+<section class="section section--dark" id="process">
+  <div class="container">
+    <div style="text-align:center; max-width:580px; margin:0 auto;" class="reveal">
+      <div class="label" style="justify-content:center;">How It Works</div>
+      <h2>From First Call to Final Inspection</h2>
+      <p class="lead" style="margin:20px auto 0; text-align:center; max-width:480px;">A streamlined process designed to remove every headache from your roofing project.</p>
+    </div>
+    <div class="process__timeline">
+      <div class="process__line"><div class="process__line-fill" id="processLine"></div></div>
+      <div class="process__steps">
+        <div class="process__step reveal d1">
+          <div class="process__bubble">📞</div>
+          <h4>Free Consultation</h4>
+          <p>Call or submit online. We schedule a free inspection within 48 hours — no pressure, no pushy sales.</p>
+        </div>
+        <div class="process__step reveal d2">
+          <div class="process__bubble">🔍</div>
+          <h4>Roof Inspection</h4>
+          <p>Our certified inspector documents every issue with drone and close-up photography.</p>
+        </div>
+        <div class="process__step reveal d3">
+          <div class="process__bubble">📄</div>
+          <h4>Custom Proposal</h4>
+          <p>Same-day written estimate with material samples, warranty details, and financing options.</p>
+        </div>
+        <div class="process__step reveal d4">
+          <div class="process__bubble">🔨</div>
+          <h4>Installation Day</h4>
+          <p>Punctual crew, protected landscaping, daily cleanup — most projects completed in one day.</p>
+        </div>
+        <div class="process__step reveal d5">
+          <div class="process__bubble">✅</div>
+          <h4>Final Walkthrough</h4>
+          <p>We inspect together, register your warranties, and leave you with a complete project report.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── WORK SHOWCASE ─────────────────────────────────── -->
+<section class="section section--dark" id="work" style="padding-top:0;">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">Our Work</div>
+      <h2>Recent Projects</h2>
+    </div>
+    <div class="gallery__grid">
+      <div class="gallery__item">
+        <div class="gallery__item-bg"></div>
+        <div class="gallery__item-pattern"></div>
+        <!-- Roof lines -->
+        <svg class="gallery__roof-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+          <path d="M0 200 L0 140 L150 40 L300 140 L450 60 L600 140 L600 200Z" fill="rgba(255,255,255,.15)"/>
+          <path d="M0 200 L0 160 L100 100 L200 160 L300 120 L400 160 L500 110 L600 160 L600 200Z" fill="rgba(255,255,255,.08)"/>
+        </svg>
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-label">
+          <span class="gallery__item-tag">Residential · Archdale, NC</span>
+          Complete Tear-Off & Architectural Shingle Install
+        </div>
+      </div>
+      <div class="gallery__item">
+        <div class="gallery__item-bg"></div>
+        <div class="gallery__item-pattern"></div>
+        <svg class="gallery__roof-svg" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <path d="M0 200 L0 120 L150 30 L300 120 L300 200Z" fill="rgba(255,255,255,.2)"/>
+        </svg>
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-label">
+          <span class="gallery__item-tag">Metal · High Point, NC</span>
+          Standing Seam Metal Roof
+        </div>
+      </div>
+      <div class="gallery__item">
+        <div class="gallery__item-bg"></div>
+        <div class="gallery__item-pattern"></div>
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-label">
+          <span class="gallery__item-tag">Commercial · Greensboro, NC</span>
+          TPO Flat Roof System
+        </div>
+      </div>
+      <div class="gallery__item">
+        <div class="gallery__item-bg"></div>
+        <div class="gallery__item-pattern"></div>
+        <svg class="gallery__roof-svg" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <path d="M0 200 L0 130 L75 50 L150 130 L225 70 L300 130 L300 200Z" fill="rgba(255,255,255,.18)"/>
+        </svg>
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-label">
+          <span class="gallery__item-tag">Storm Repair · Burlington, NC</span>
+          Hail Damage — Full Insurance Claim
+        </div>
+      </div>
+      <div class="gallery__item">
+        <div class="gallery__item-bg"></div>
+        <div class="gallery__item-pattern"></div>
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-label">
+          <span class="gallery__item-tag">Slate · Winston-Salem, NC</span>
+          Natural Slate Tile Installation
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────────── -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:24px;" class="reveal">
+      <div>
+        <div class="label label--light">What Homeowners Say</div>
+        <h2>620+ Five-Star Reviews</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;font-size:.85rem;color:var(--fog);">
+        ★★★★★ <strong style="color:var(--white);">4.9</strong> across Google, Houzz &amp; Angi
+      </div>
+    </div>
+    <div class="testimonials__slider">
+      <div class="testimonials__track" id="testimonialsTrack">
+
+        <div class="testimonial-card">
+          <span class="testimonial-card__quote-mark">"</span>
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">Apex Ridge replaced our entire roof in a single day. The crew arrived on time, protected our flower beds with tarps, and the cleanup was immaculate. The price matched the estimate exactly — not a penny more. After three quotes, they weren't the cheapest, but they were clearly the most professional and it shows in the finished product.</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">MH</div>
+            <div>
+              <div class="testimonial-card__name">Michael & Heather D.</div>
+              <div class="testimonial-card__loc">Archdale, NC · Homeowner since 2008</div>
+            </div>
+            <div class="testimonial-card__service">Full Replacement</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-card__quote-mark">"</span>
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">After the storm in March I had three different roofers tell me different things about what my insurance would cover. Apex Ridge sent their own estimator, met with my adjuster, and got my entire roof replaced — I paid my deductible and nothing else. That kind of advocacy is rare and I'll never use anyone else.</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">RL</div>
+            <div>
+              <div class="testimonial-card__name">Rebecca L.</div>
+              <div class="testimonial-card__loc">Greensboro, NC</div>
+            </div>
+            <div class="testimonial-card__service">Storm Claim</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-card__quote-mark">"</span>
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">We chose the standing seam metal roof and couldn't be happier. Marcus walked us through every option without any pressure, the install team was professional and fast, and the final walkthrough was thorough. The lifetime workmanship warranty made this an easy decision. Our home looks incredible.</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">JT</div>
+            <div>
+              <div class="testimonial-card__name">James & Tanya R.</div>
+              <div class="testimonial-card__loc">High Point, NC</div>
+            </div>
+            <div class="testimonial-card__service">Metal Roof</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <span class="testimonial-card__quote-mark">"</span>
+          <div class="testimonial-card__stars">★★★★★</div>
+          <p class="testimonial-card__text">I used the $0 down financing option and the process was shockingly easy — approved in about 5 minutes online. The roof was installed the following week. Having a brand new roof without depleting my savings account was a game-changer. The crew was respectful, fast, and genuinely seemed proud of their work.</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">DW</div>
+            <div>
+              <div class="testimonial-card__name">David W.</div>
+              <div class="testimonial-card__loc">Burlington, NC · First-time homeowner</div>
+            </div>
+            <div class="testimonial-card__service">Financing</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="testimonials__controls">
+      <button class="testimonials__arrow" onclick="slideTestimonials(-1)">←</button>
+      <button class="testimonials__arrow" onclick="slideTestimonials(1)">→</button>
+      <div class="testimonials__dots" id="testimonialDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINANCING ──────────────────────────────────────── -->
+<section class="financing" id="financing">
+  <div class="container">
+    <div class="financing__layout">
+      <div class="financing__content reveal">
+        <div class="label">Flexible Financing</div>
+        <h2>No Roof Left<br>Unprotected.</h2>
+        <p class="lead">A new roof shouldn't break the bank. We partner with the country's top lenders to offer payment plans that work for any budget.</p>
+        <div class="financing__options">
+          <div class="financing__option">
+            <div class="financing__option-icon">🏦</div>
+            <div>
+              <div class="financing__option-title">0% Interest for 18 Months</div>
+              <div class="financing__option-sub">Deferred interest on approved credit</div>
+            </div>
+            <div class="financing__option-badge">Most Popular</div>
+          </div>
+          <div class="financing__option">
+            <div class="financing__option-icon">💳</div>
+            <div>
+              <div class="financing__option-title">Low Monthly Payments</div>
+              <div class="financing__option-sub">From $89/mo on qualifying projects</div>
+            </div>
+          </div>
+          <div class="financing__option">
+            <div class="financing__option-icon">⚡</div>
+            <div>
+              <div class="financing__option-title">Same-Day Approval</div>
+              <div class="financing__option-sub">Soft credit check, no impact to score</div>
+            </div>
+          </div>
+          <div class="financing__option">
+            <div class="financing__option-icon">💰</div>
+            <div>
+              <div class="financing__option-title">$0 Down Options</div>
+              <div class="financing__option-sub">Start your project with nothing upfront</div>
+            </div>
+          </div>
+        </div>
+        <a href="#estimate" class="btn btn--amber">Apply in 60 Seconds <span class="btn__icon">→</span></a>
+      </div>
+      <div class="financing__card reveal d2">
+        <div class="financing__card-header">
+          <div class="financing__card-title">Payment Estimator</div>
+          <div class="financing__card-tag">18-Mo @ 0%</div>
+        </div>
+        <div class="financing__calc">
+          <div class="financing__calc-row">
+            <span class="financing__calc-label">Average Residential Roof</span>
+            <span class="financing__calc-val">$11,400</span>
+          </div>
+          <div class="financing__calc-divider"></div>
+          <div class="financing__calc-row">
+            <span class="financing__calc-label">Down Payment Required</span>
+            <span class="financing__calc-val">$0</span>
+          </div>
+          <div class="financing__calc-row">
+            <span class="financing__calc-label">Interest Rate (18 months)</span>
+            <span class="financing__calc-val">0%</span>
+          </div>
+          <div class="financing__calc-divider"></div>
+          <div class="financing__calc-row">
+            <span class="financing__calc-label" style="font-size:1rem;color:var(--white);">Est. Monthly Payment</span>
+            <span class="financing__calc-val big">$633<span style="font-size:1rem;opacity:.6">/mo</span></span>
+          </div>
+        </div>
+        <a href="#estimate" class="btn btn--amber" style="width:100%;justify-content:center;margin-top:32px;">Check My Rate →</a>
+        <p class="financing__disclaimer">Representative estimate only. Actual payment based on approved credit. Subject to lender terms. Rates and amounts may vary. See your written estimate for details.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FREE ESTIMATE FORM ────────────────────────────── -->
+<section class="estimate" id="estimate">
+  <div class="container">
+    <div class="estimate__layout">
+      <div class="estimate__info reveal">
+        <div class="label">Free Estimate</div>
+        <h2>Get Your Free<br>Roof Assessment</h2>
+        <p class="lead">No pressure. No gimmicks. Just an honest evaluation of your roof and a transparent quote from a company that's been doing this for 23 years.</p>
+        <div class="estimate__promise">
+          <div class="estimate__promise-item">
+            <div class="estimate__promise-icon">✓</div>
+            <div class="estimate__promise-text"><strong>Same-week inspection</strong> — we'll be there within 2–3 business days of your request</div>
+          </div>
+          <div class="estimate__promise-item">
+            <div class="estimate__promise-icon">✓</div>
+            <div class="estimate__promise-text"><strong>Written estimate same day</strong> — line-item pricing, no hidden costs, no expiration pressure</div>
+          </div>
+          <div class="estimate__promise-item">
+            <div class="estimate__promise-icon">✓</div>
+            <div class="estimate__promise-text"><strong>Zero obligation</strong> — you choose if and when you want to move forward</div>
+          </div>
+          <div class="estimate__promise-item">
+            <div class="estimate__promise-icon">✓</div>
+            <div class="estimate__promise-text"><strong>Insurance claim help</strong> — we'll review your policy and document storm damage at no charge</div>
+          </div>
+          <div class="estimate__promise-item">
+            <div class="estimate__promise-icon">✓</div>
+            <div class="estimate__promise-text"><strong>Drone inspection photos</strong> — we photograph every part of your roof and share the full report with you</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="estimate__form-wrap reveal d2">
+        <div id="formContent">
+          <div class="form__title">Request Your Free Estimate</div>
+          <div class="form__subtitle">We'll respond within 1 business hour.</div>
+          <form onsubmit="handleFormSubmit(event)">
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label">First Name *</label>
+                <input class="form__input" type="text" placeholder="John" required>
+              </div>
+              <div class="form__group">
+                <label class="form__label">Last Name *</label>
+                <input class="form__input" type="text" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label">Phone *</label>
+                <input class="form__input" type="tel" placeholder="(555) 000-0000" required>
+              </div>
+              <div class="form__group">
+                <label class="form__label">Email *</label>
+                <input class="form__input" type="email" placeholder="john@email.com" required>
+              </div>
+            </div>
+            <div class="form__group">
+              <label class="form__label">Property Address *</label>
+              <input class="form__input" type="text" placeholder="123 Main Street, City, State ZIP" required>
+            </div>
+            <div class="form__row">
+              <div class="form__group">
+                <label class="form__label">Service Needed</label>
+                <select class="form__select">
+                  <option value="">Select a service…</option>
+                  <option>Full Roof Replacement</option>
+                  <option>Roof Repair / Leak</option>
+                  <option>Storm / Hail Damage</option>
+                  <option>Commercial Roofing</option>
+                  <option>Gutters & Drainage</option>
+                  <option>Free Inspection Only</option>
+                  <option>Not Sure — Need Inspection</option>
+                </select>
+              </div>
+              <div class="form__group">
+                <label class="form__label">Roof Type</label>
+                <select class="form__select">
+                  <option value="">Current roof material…</option>
+                  <option>Asphalt Shingles</option>
+                  <option>Metal</option>
+                  <option>Tile / Slate</option>
+                  <option>Flat / Low Slope</option>
+                  <option>Unknown</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__group">
+              <label class="form__label">Also Interested In (check all that apply)</label>
+              <div class="form__checks">
+                <label class="form__check"><input type="checkbox"><span class="form__check-label">Financing Options</span></label>
+                <label class="form__check"><input type="checkbox"><span class="form__check-label">Insurance Claim Help</span></label>
+                <label class="form__check"><input type="checkbox"><span class="form__check-label">Gutters / Downspouts</span></label>
+                <label class="form__check"><input type="checkbox"><span class="form__check-label">Attic Ventilation</span></label>
+              </div>
+            </div>
+            <div class="form__group">
+              <label class="form__label">Additional Details</label>
+              <textarea class="form__textarea" placeholder="Any leaks, visible damage, upcoming deadlines, or other details that help us prepare for your inspection…"></textarea>
+            </div>
+            <button type="submit" class="form__submit">Send My Free Estimate Request</button>
+            <p class="form__note">🔒 Your information is secure and never sold. We'll call or text you to confirm your inspection time.</p>
+          </form>
+        </div>
+        <div class="form__success" id="formSuccess">
+          <div class="form__success-icon">🎉</div>
+          <h3>You're All Set!</h3>
+          <p>We've received your request and a member of our team will contact you within 1 business hour to confirm your free inspection appointment.<br><br>
+          Questions in the meantime? Call us at <a href="tel:+15551234567" style="color:var(--amber);">(555) 123-4567</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ────────────────────────────────────────────── -->
+<section class="section section--dark" id="faq">
+  <div class="container">
+    <div style="text-align:center; max-width:540px; margin:0 auto;" class="reveal">
+      <div class="label" style="justify-content:center;">FAQ</div>
+      <h2>Common Questions,<br>Honest Answers</h2>
+    </div>
+    <div class="faq__grid">
+      <div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">How long does a full roof replacement take?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Most residential roofs are completed in a single day. Larger homes, complex roof lines, or premium materials like slate or tile may take 2–3 days. We'll give you a realistic timeline in your written estimate, and we don't leave the job site until it's complete and cleaned up.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">Do I need to be home during the installation?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">No, though you're welcome to be home. We do ask that you're present for the final walkthrough inspection at the end of the project. We'll keep you updated throughout the day with photos via text, and your project manager is always reachable by phone.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">Will you work directly with my insurance company?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Absolutely. Storm and hail damage claims are a specialty of ours. We'll perform a thorough documented inspection, provide a detailed damage report for your adjuster, and advocate alongside you throughout the process. Homeowners who involve us in their claim typically receive significantly higher settlements.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">What does your workmanship warranty cover?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Our lifetime workmanship warranty covers any installation defects, improper flashing, faulty penetration sealing, or related workmanship issues for as long as you own the home. Material manufacturer warranties (10–50 years depending on product) are separate and transferred directly to you at project completion.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">How much does a new roof cost?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Residential roof replacements typically range from $7,500 to $18,000 depending on square footage, pitch, material chosen, and any additional work needed (decking repair, ventilation). We can't give an accurate quote without inspecting your home — which is why we offer free inspections with zero obligation.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">Do you offer emergency repairs?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Yes. We maintain a 24-hour emergency response line for active leaks and storm damage. Call our main number anytime — after hours, you'll be connected to an on-call technician. We'll tarp or make temporary repairs to stop water intrusion while permanent repairs are scheduled.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">Are you licensed and insured?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">Yes, fully. We carry $2 million in general liability insurance and maintain full workers' compensation coverage for every crew member. We're licensed in North Carolina and can provide certificates of insurance to any homeowner or HOA before work begins. Never hire a roofer who can't provide these documents.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" onclick="toggleFaq(this)">Do I need a permit for a roof replacement?<span class="faq__icon">+</span></button>
+          <div class="faq__a"><p class="faq__a-inner">In most municipalities, yes — a permit is required for a full roof replacement. We handle the permit application process on your behalf as part of every full replacement project. The cost of the permit is included in your estimate. We schedule and pass all required inspections before the project is considered complete.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ──────────────────────────────────────── -->
+<div class="cta-final" id="contact">
+  <div class="container">
+    <div class="cta-final__inner">
+      <div class="cta-final__text reveal">
+        <h2>Ready for a Roof You Can<br>Count On for Decades?</h2>
+        <p>Join 4,800+ families who chose Apex Ridge. Free inspection. No pressure. Real results.</p>
+      </div>
+      <div class="cta-final__actions reveal d2">
+        <a href="#estimate" class="btn btn--dark">Get Free Estimate <span class="btn__icon">→</span></a>
+        <div class="cta-final__phone">
+          <small>Or Call Us Now</small>
+          <a href="tel:+15551234567">(555) 123-4567</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">Apex Ridge Roofing</div>
+        <div class="footer__brand-tag">Licensed · Insured · Trusted Since 2001</div>
+        <p class="footer__brand-desc">Family-owned roofing contractor proudly serving the Piedmont Triad and surrounding communities for over two decades.</p>
+        <div class="footer__social">
+          <div class="footer__social-btn">f</div>
+          <div class="footer__social-btn">g+</div>
+          <div class="footer__social-btn">in</div>
+          <div class="footer__social-btn">yt</div>
+        </div>
+        <div class="footer__certifications" style="margin-top:24px;">
+          <div class="footer__cert">GAF Elite</div>
+          <div class="footer__cert">A+ BBB</div>
+          <div class="footer__cert">Angi Award</div>
+          <div class="footer__cert">EPA Certified</div>
+        </div>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Services</div>
+        <ul>
+          <li><a href="#">Residential Replacement</a></li>
+          <li><a href="#">Roof Repair</a></li>
+          <li><a href="#">Commercial Roofing</a></li>
+          <li><a href="#">Storm Damage Claims</a></li>
+          <li><a href="#">Gutters & Drainage</a></li>
+          <li><a href="#">Free Inspection</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Company</div>
+        <ul>
+          <li><a href="#">About Apex Ridge</a></li>
+          <li><a href="#">Our Process</a></li>
+          <li><a href="#">Financing Options</a></li>
+          <li><a href="#">Recent Projects</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog & Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col-title">Contact</div>
+        <address>
+          4820 Ridge Summit Drive<br>
+          Greensboro, NC 27401<br><br>
+          <a href="tel:+15551234567">(555) 123-4567</a><br>
+          <a href="mailto:info@apexridgeroofing.com">info@apexridgeroofing.com</a><br><br>
+          Mon–Fri: 7:00 am – 6:00 pm<br>
+          Sat: 8:00 am – 2:00 pm<br>
+          <strong style="color:var(--amber);">24/7 Emergency Line Available</strong>
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copy">&copy; 2024 Apex Ridge Roofing LLC. All rights reserved.</div>
+      <p class="footer__legal">Licensed Roofing Contractor — NC License #45821. The information on this website is for general purposes only. Pricing, warranties, and financing terms are subject to written estimates and lender approval. Results may vary.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+// ─── NAV ──────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('elevated', window.scrollY > 80);
+});
+
+// ─── MOBILE MENU ──────────────────────────────────────────
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  const ham  = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('open');
+}
+
+// ─── SCROLL REVEAL ────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ─── COUNTER ANIMATION ────────────────────────────────────
+const counters = document.querySelectorAll('.count-up');
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el  = entry.target;
+    const target = +el.dataset.target;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+    const update = () => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString();
+      if (current < target) requestAnimationFrame(update);
+    };
+    update();
+    counterObserver.unobserve(el);
+  });
+}, { threshold: .5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// ─── PROCESS LINE ANIMATION ───────────────────────────────
+const processLine = document.getElementById('processLine');
+if (processLine) {
+  const lineObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        processLine.style.width = '100%';
+        lineObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: .3 });
+  lineObserver.observe(processLine);
+}
+
+// ─── TESTIMONIALS SLIDER ──────────────────────────────────
+(function() {
+  const track  = document.getElementById('testimonialsTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+  if (!track) return;
+
+  const cards = track.querySelectorAll('.testimonial-card');
+  let current = 0;
+  const perView = window.innerWidth > 720 ? 2 : 1;
+  const total = Math.ceil(cards.length / perView);
+
+  // Build dots
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'testimonials__dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  }
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, total - 1));
+    const cardWidth = cards[0].offsetWidth + 24;
+    track.style.transform = `translateX(-${current * perView * cardWidth}px)`;
+    document.querySelectorAll('.testimonials__dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  window.slideTestimonials = function(dir) {
+    goTo(current + dir);
+  };
+
+  // Auto-play
+  setInterval(() => goTo((current + 1) % total), 5000);
+})();
+
+// ─── FAQ TOGGLE ───────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.closest('.faq__item');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq__item.open').forEach(i => i.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+
+// ─── FORM SUBMIT ──────────────────────────────────────────
+function handleFormSubmit(e) {
+  e.preventDefault();
+  document.getElementById('formContent').style.display = 'none';
+  const success = document.getElementById('formSuccess');
+  success.classList.add('show');
+}
+
+// ─── PROCESS STEPS HOVER ACTIVATION ─────────────────────
+const steps = document.querySelectorAll('.process__step');
+const stepObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = [...steps].indexOf(e.target);
+      setTimeout(() => e.target.classList.add('active'), idx * 150);
+      setTimeout(() => e.target.classList.remove('active'), idx * 150 + 1000);
+    }
+  });
+}, { threshold: .8 });
+steps.forEach(s => stepObserver.observe(s));
+
+// ─── CLOSE MENU ON OUTSIDE CLICK ─────────────────────────
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mobileMenu');
+  const ham  = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+    menu.classList.remove('open');
+    ham.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
